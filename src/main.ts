@@ -17,6 +17,8 @@ async function bootstrap(): Promise<void> {
     credentials: true,
   });
 
+  app.setGlobalPrefix('api/v1');
+
   await app.listen(port);
 
   const logger = new Logger('Bootstrap');
