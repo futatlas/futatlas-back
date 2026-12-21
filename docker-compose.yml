@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: futatlas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-futatlas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-futatlas}
+      POSTGRES_DB: ${POSTGRES_DB:-futatlas_dev}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - futatlas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-futatlas} -d ${POSTGRES_DB:-futatlas_dev}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  futatlas_pgdata:
+    name: futatlas_pgdata
