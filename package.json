@@ -35,7 +35,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:reset": "prisma migrate reset",
     "db:studio": "prisma studio",
-    "verify": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm test:unit && pnpm build",
+    "verify": "pnpm db:generate && pnpm typecheck && pnpm lint && pnpm test && pnpm build",
     "verify:full": "pnpm verify && pnpm test:int",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
