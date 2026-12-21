@@ -1,4 +1,6 @@
 allowBuilds:
+  '@prisma/engines': set this to true or false
   '@swc/core': false
+  prisma: set this to true or false
 minimumReleaseAgeExclude:
   - '@futatlas/libs@0.1.1'

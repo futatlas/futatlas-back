@@ -1,0 +1,62 @@
+enum GeoLocationType {
+  WORLD
+  CONTINENT
+  SUBCONTINENT
+  COUNTRY
+  STATE
+  REGION
+  CITY
+}
+
+model GeoLocation {
+  id               String          @id @default(uuid()) @db.Uuid
+  parentId         String?         @map("parent_id") @db.Uuid
+  universeId       String?         @map("universe_id") @db.Uuid
+  name             String          @db.VarChar(160)
+  shortName        String?         @map("short_name") @db.VarChar(80)
+  slug             String          @db.VarChar(120)
+  type             GeoLocationType
+  isoCode          String?         @map("iso_code") @db.VarChar(16)
+  path             String          @db.VarChar(512)
+  depth            Int             @default(0)
+  isUniverseCustom Boolean         @default(false) @map("is_universe_custom")
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  parent           GeoLocation?          @relation("GeoHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children         GeoLocation[]         @relation("GeoHierarchy")
+  universe         Universe?             @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  overrides        UniverseGeoOverride[] @relation("OverriddenGeoLocation")
+  overrideChildren UniverseGeoOverride[] @relation("OverrideParentGeoLocation")
+  organizations    Organization[]
+  stadiums         Stadium[]
+  clubs            Club[]
+
+  @@unique([universeId, path])
+  @@index([parentId])
+  @@index([universeId])
+  @@index([path])
+  @@index([type])
+  @@map("geo_locations")
+}
+
+model UniverseGeoOverride {
+  id               String          @id @default(uuid()) @db.Uuid
+  universeId       String          @map("universe_id") @db.Uuid
+  geoLocationId    String          @map("geo_location_id") @db.Uuid
+  overrideParentId String?         @map("override_parent_id") @db.Uuid
+  overrideName     String?         @map("override_name") @db.VarChar(160)
+  overrideType     GeoLocationType @map("override_type")
+  isHidden         Boolean         @default(false) @map("is_hidden")
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  universe       Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  geoLocation    GeoLocation  @relation("OverriddenGeoLocation", fields: [geoLocationId], references: [id], onDelete: Cascade)
+  overrideParent GeoLocation? @relation("OverrideParentGeoLocation", fields: [overrideParentId], references: [id], onDelete: SetNull)
+
+  @@unique([universeId, geoLocationId])
+  @@index([universeId])
+  @@index([geoLocationId])
+  @@map("universe_geo_overrides")
+}

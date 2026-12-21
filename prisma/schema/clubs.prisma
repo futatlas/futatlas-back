@@ -1,0 +1,92 @@
+enum ClubType {
+  INDEPENDENT
+  MULTI_SPORT
+  UNIVERSITY
+  MILITARY
+  STATE_OWNED
+  CORPORATE
+}
+
+enum TeamCategory {
+  MAIN
+  RESERVE_B
+  U20
+  U17
+}
+
+model Stadium {
+  id                   String   @id @default(uuid()) @db.Uuid
+  universeId           String   @map("universe_id") @db.Uuid
+  geoLocationId        String   @map("geo_location_id") @db.Uuid
+  name                 String   @db.VarChar(160)
+  shortName            String?  @map("short_name") @db.VarChar(80)
+  slug                 String   @db.VarChar(120)
+  capacity             Int      @default(1000)
+  hasFloodlights       Boolean  @default(false) @map("has_floodlights")
+  hasVarInfrastructure Boolean  @default(false) @map("has_var_infrastructure")
+  licenseTier          Int      @default(1) @map("license_tier")
+  openedYear           Int?     @map("opened_year")
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  universe    Universe    @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  geoLocation GeoLocation @relation(fields: [geoLocationId], references: [id], onDelete: Restrict)
+  homeClubs   Club[]
+
+  @@unique([universeId, slug])
+  @@index([universeId])
+  @@index([geoLocationId])
+  @@map("stadiums")
+}
+
+model Club {
+  id                    String   @id @default(uuid()) @db.Uuid
+  universeId            String   @map("universe_id") @db.Uuid
+  geoLocationId         String   @map("geo_location_id") @db.Uuid
+  primaryOrganizationId String   @map("primary_organization_id") @db.Uuid
+  homeStadiumId         String?  @map("home_stadium_id") @db.Uuid
+  name                  String   @db.VarChar(160)
+  shortName             String   @map("short_name") @db.VarChar(80)
+  code                  String   @db.VarChar(6)
+  slug                  String   @db.VarChar(120)
+  clubType              ClubType @default(INDEPENDENT) @map("club_type")
+  foundedYear           Int?     @map("founded_year")
+  primaryColor          String?  @map("primary_color") @db.VarChar(7)
+  secondaryColor        String?  @map("secondary_color") @db.VarChar(7)
+  crestUrl              String?  @map("crest_url") @db.Text
+  baseReputation        Int      @default(50) @map("base_reputation")
+  licensingProfile      Json?    @map("licensing_profile") @db.JsonB
+  isActive              Boolean  @default(true) @map("is_active")
+  createdAt             DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  universe            Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  geoLocation         GeoLocation  @relation(fields: [geoLocationId], references: [id], onDelete: Restrict)
+  primaryOrganization Organization @relation(fields: [primaryOrganizationId], references: [id], onDelete: Restrict)
+  homeStadium         Stadium?     @relation(fields: [homeStadiumId], references: [id], onDelete: SetNull)
+  teams               Team[]
+
+  @@unique([universeId, slug])
+  @@index([universeId])
+  @@index([geoLocationId])
+  @@index([primaryOrganizationId])
+  @@index([homeStadiumId])
+  @@map("clubs")
+}
+
+model Team {
+  id         String       @id @default(uuid()) @db.Uuid
+  clubId     String       @map("club_id") @db.Uuid
+  category   TeamCategory
+  customName String?      @map("custom_name") @db.VarChar(160)
+  baseRating Int          @default(50) @map("base_rating")
+  isActive   Boolean      @default(true) @map("is_active")
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime     @updatedAt @map("updated_at") @db.Timestamptz
+
+  club Club @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@unique([clubId, category])
+  @@index([clubId])
+  @@map("teams")
+}

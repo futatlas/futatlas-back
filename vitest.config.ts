@@ -7,6 +7,7 @@ export default defineConfig({
     alias: {
       '@shared': fileURLToPath(new URL('./src/shared', import.meta.url)),
       '@modules': fileURLToPath(new URL('./src/modules', import.meta.url)),
+      '@generated': fileURLToPath(new URL('./src/generated', import.meta.url)),
       '@test': fileURLToPath(new URL('./test', import.meta.url)),
     },
   },

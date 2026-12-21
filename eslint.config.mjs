@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'prisma/**'],
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'prisma/**', 'src/generated/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
@@ -44,6 +44,7 @@ export default tseslint.config(
           capture: ['module'],
         },
         { type: 'module-root', pattern: 'src/modules/*', capture: ['module'] },
+        { type: 'prisma-generated', pattern: 'src/generated/prisma' },
       ],
       'boundaries/files': [
         { pattern: '**/*.{spec,int-spec,e2e-spec}.ts', category: 'test' },
@@ -93,7 +94,16 @@ export default tseslint.config(
             {
               from: { element: { type: 'shared-database' } },
               allow: {
-                to: { element: { types: ['shared-database', 'shared-config', 'shared-kernel'] } },
+                to: {
+                  element: {
+                    types: [
+                      'shared-database',
+                      'shared-config',
+                      'shared-kernel',
+                      'prisma-generated',
+                    ],
+                  },
+                },
               },
             },
             {

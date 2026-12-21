@@ -1,0 +1,41 @@
+enum OrganizationType {
+  WORLD_BODY
+  CONFEDERATION
+  SUB_CONFEDERATION
+  NATIONAL_ASSOCIATION
+  REGIONAL_FEDERATION
+  LEAGUE_BODY
+}
+
+model Organization {
+  id            String           @id @default(uuid()) @db.Uuid
+  universeId    String           @map("universe_id") @db.Uuid
+  parentId      String?          @map("parent_id") @db.Uuid
+  geoLocationId String           @map("geo_location_id") @db.Uuid
+  name          String           @db.VarChar(160)
+  shortName     String           @map("short_name") @db.VarChar(80)
+  acronym       String?          @db.VarChar(16)
+  slug          String           @db.VarChar(120)
+  type          OrganizationType
+  path          String           @db.VarChar(512)
+  depth         Int              @default(0)
+  foundedYear   Int?             @map("founded_year")
+  logoUrl       String?          @map("logo_url") @db.Text
+  isActive      Boolean          @default(true) @map("is_active")
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz
+
+  universe     Universe       @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  parent       Organization?  @relation("OrganizationHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children     Organization[] @relation("OrganizationHierarchy")
+  geoLocation  GeoLocation    @relation(fields: [geoLocationId], references: [id], onDelete: Restrict)
+  primaryClubs Club[]
+
+  @@unique([universeId, slug])
+  @@unique([universeId, path])
+  @@index([universeId])
+  @@index([parentId])
+  @@index([geoLocationId])
+  @@index([path])
+  @@map("organizations")
+}
