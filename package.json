@@ -50,7 +50,7 @@
     ]
   },
   "dependencies": {
-    "@futatlas/libs": "0.1.1",
+    "@futatlas/libs": "0.1.2",
     "@nestjs/common": "^12.7.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.7.3",

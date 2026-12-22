@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@futatlas/libs':
-        specifier: 0.1.1
-        version: 0.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 0.1.2
+        version: 0.1.2(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@nestjs/common':
         specifier: ^12.7.3
         version: 12.7.3(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@7.2.0)
@@ -512,9 +512,9 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@futatlas/libs@0.1.1':
-    resolution: {integrity: sha512-MbgWTOiAJ5TvDnR1BrmJgARWlG0thzn16Ss5C3T6HFPnaai7sFNjsK1aj0IZjuvSpRGvdp3LZbshW3lGHPoijg==, tarball: https://npm.pkg.github.com/download/@futatlas/libs/0.1.1/f9d54fc8e6491f36da24b463d0729dd94d133d71}
-    engines: {node: '>=20.0,0', pnpm: '>=9.0.0'}
+  '@futatlas/libs@0.1.2':
+    resolution: {integrity: sha512-hV6l6QZl0w0DV+M4BnRRndRGYre2ylcxfMHmCh4NBvpLhcdb6oZTuL7tfOhM85rwW+pIaP4MqUCWJtAcvDQHvg==, tarball: https://npm.pkg.github.com/download/@futatlas/libs/0.1.2/6db162d6e08f29f98aacd1cf29c058a4567b77d4}
+    engines: {node: '>=20.0.0', pnpm: '>=9.0.0'}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3811,7 +3811,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@futatlas/libs@0.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@futatlas/libs@0.1.2(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       axios: 1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       zod: 4.6.7
