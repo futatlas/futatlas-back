@@ -12,16 +12,41 @@ export default defineConfig({
     },
   },
   test: {
-    globals: false,
+    globals: true,
     environment: 'node',
     include: ['src/**/*.spec.ts', 'test/unit/**/*.spec.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['src/**/*.ts'],
-      exclude: ['src/main.ts', 'src/**/*.module.ts', 'src/**/index.ts', 'src/generated/**'],
+      exclude: [
+        'src/main.ts',
+        'src/app.setup.ts',
+        'src/swagger.ts',
+        'src/health.controller.ts',
+        'src/**/*.module.ts',
+        'src/**/index.ts',
+        'src/**/*.spec.ts',
+        'src/**/*.int-spec.ts',
+        'src/generated/**',
+        'src/shared/database/**',
+        'src/modules/*/infra/persistence/**',
+      ],
+      thresholds: {
+        lines: 85,
+        statements: 85,
+        functions: 85,
+        branches: 80,
+        'src/shared/kernel/**/*.ts': {
+          lines: 95,
+          statements: 95,
+          functions: 95,
+          branches: 90,
+        },
+      },
     },
   },
+
   plugins: [
     swc.vite({
       module: { type: 'es6' },

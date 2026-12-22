@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { AggregateRoot, type DomainEvent } from '@shared/kernel/aggregate-root.js';
 import { Entity } from '@shared/kernel/entity.js';
 import { UniqueEntityID } from '@shared/kernel/unique-entity-id.js';

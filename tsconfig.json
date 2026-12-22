@@ -22,7 +22,7 @@
     "sourceMap": true,
     "incremental": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node", "vitest/globals"]
   },
-  "include": ["src", "test", "vitest.config.ts", "prisma.config.ts"]
+  "include": ["src", "test", "vitest.config.ts", "vitest.int.config.ts", "prisma.config.ts"]
 }

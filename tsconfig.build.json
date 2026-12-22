@@ -5,7 +5,8 @@
     "outDir": "./dist",
     "noEmit": false,
     "declaration": false,
-    "removeComments": true
+    "removeComments": true,
+    "types": ["node"]
   },
   "include": ["src"],
   "exclude": [

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { type Either, Left, Right, left, right } from '@shared/kernel/either.js';
 
 describe('Either', () => {

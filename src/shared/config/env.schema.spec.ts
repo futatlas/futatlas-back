@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { validateEnv } from '@shared/config/env.schema.js';
 
 describe('Environment validation schema', () => {

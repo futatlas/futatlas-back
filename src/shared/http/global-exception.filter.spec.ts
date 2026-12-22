@@ -1,5 +1,4 @@
 import { type ArgumentsHost, HttpException, HttpStatus, Logger } from '@nestjs/common';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toHttpException } from '@shared/http/either-http.mapper.js';
 import { GlobalExceptionFilter } from '@shared/http/global-exception.filter.js';
 import { NotFoundError } from '@shared/kernel/index.js';

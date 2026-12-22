@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  verify-and-test:
+    name: Verify & Integration Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: futatlas
+          POSTGRES_PASSWORD: futatlas
+          POSTGRES_DB: futatlas_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U futatlas -d futatlas_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Authenticate with GitHub Packages
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '//npm.pkg.github.com/:_authToken=%s\n' "$GITHUB_PACKAGES_TOKEN" >> ~/.npmrc
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Run static verification, unit tests, and build
+        run: pnpm verify
+
+      - name: Run integration tests against PostgreSQL 16
+        env:
+          NODE_ENV: test
+          PORT: 3000
+          LOG_LEVEL: error
+          CORS_ORIGIN: http://localhost:5173
+          DATABASE_URL: postgresql://futatlas:futatlas@127.0.0.1:5432/futatlas_test?schema=public
+        run: pnpm test:int

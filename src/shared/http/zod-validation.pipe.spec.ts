@@ -1,5 +1,4 @@
 import { HttpException, HttpStatus } from '@nestjs/common';
-import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { ZodValidationPipe } from '@shared/http/zod-validation.pipe.js';
 

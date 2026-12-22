@@ -203,6 +203,7 @@ export default tseslint.config(
                   {
                     element: {
                       types: [
+                        'prisma-generated',
                         'shared-kernel',
                         'shared-config',
                         'shared-database',
