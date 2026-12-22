@@ -19,6 +19,13 @@ jobs:
     name: Verify & Integration Tests
     runs-on: ubuntu-latest
 
+    env:
+      NODE_ENV: test
+      PORT: 3000
+      LOG_LEVEL: error
+      CORS_ORIGIN: http://localhost:5173
+      DATABASE_URL: postgresql://futatlas:futatlas@127.0.0.1:5432/futatlas_test?schema=public
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -63,10 +70,4 @@ jobs:
         run: pnpm verify
 
       - name: Run integration tests against PostgreSQL 16
-        env:
-          NODE_ENV: test
-          PORT: 3000
-          LOG_LEVEL: error
-          CORS_ORIGIN: http://localhost:5173
-          DATABASE_URL: postgresql://futatlas:futatlas@127.0.0.1:5432/futatlas_test?schema=public
         run: pnpm test:int
