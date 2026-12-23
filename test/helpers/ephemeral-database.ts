@@ -5,7 +5,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import pg from 'pg';
 import { PrismaClient } from '@generated/prisma/client.js';
 
-export interface EphemeralDatabase {
+export interface EphemeralTestDatabase {
   readonly schemaName: string;
   readonly databaseUrl: string;
   readonly prisma: PrismaClient;
@@ -26,7 +26,7 @@ function buildSchemaDatabaseUrl(baseUrl: string, schemaName: string): string {
   return parsed.toString();
 }
 
-export async function createEphemeralDatabase(): Promise<EphemeralDatabase> {
+export async function createEphemeralTestDatabase(): Promise<EphemeralTestDatabase> {
   const baseUrl = getBaseDatabaseUrl();
   const schemaName = `test_${randomUUID().replace(/-/g, '')}`;
   const databaseUrl = buildSchemaDatabaseUrl(baseUrl, schemaName);

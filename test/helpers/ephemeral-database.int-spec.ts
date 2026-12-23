@@ -1,14 +1,14 @@
 import {
-  type EphemeralDatabase,
-  createEphemeralDatabase,
+  type EphemeralTestDatabase,
+  createEphemeralTestDatabase,
 } from '@test/helpers/ephemeral-database.js';
 
 describe('Ephemeral PostgreSQL schema harness (integration)', () => {
-  let dbA: EphemeralDatabase;
-  let dbB: EphemeralDatabase;
+  let dbA: EphemeralTestDatabase;
+  let dbB: EphemeralTestDatabase;
 
   beforeAll(async () => {
-    [dbA, dbB] = await Promise.all([createEphemeralDatabase(), createEphemeralDatabase()]);
+    [dbA, dbB] = await Promise.all([createEphemeralTestDatabase(), createEphemeralTestDatabase()]);
   });
 
   afterAll(async () => {
