@@ -7,10 +7,12 @@ import { TokenService } from '@modules/iam/domain/services/token.service.js';
 import { RefreshTokensRepository } from '@modules/iam/domain/repositories/refresh-tokens.repository.js';
 import { UsersRepository } from '@modules/iam/domain/repositories/users.repository.js';
 import { left, right, type Either } from '@shared/kernel/either.js';
-import type { AuthSessionResult } from './auth-session.result.js';
 import { RefreshToken } from '@modules/iam/domain/entities/refresh-token.entity.js';
 import type { User } from '@modules/iam/domain/entities/user.entity.js';
-import { AuthSessionService } from '@modules/iam/domain/services/auth-session.service.js';
+import {
+  AuthSessionService,
+  type AuthSessionResult,
+} from '@modules/iam/domain/services/auth-session.service.js';
 
 export interface RefreshSessionUseCaseInput {
   readonly rawRefreshToken: string;

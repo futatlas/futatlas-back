@@ -3,21 +3,21 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import {
-  type EphemeralDatabase,
-  createEphemeralDatabase,
+  type EphemeralTestDatabase,
+  createEphemeralTestDatabase,
 } from '@test/helpers/ephemeral-database.js';
-import { AppModule } from '../../src/app.module.js';
-import { configureApp } from '../../src/app.setup.js';
-import { SWAGGER_JSON_PATH } from '../../src/swagger.js';
+import { AppModule } from './app.module.js';
+import { configureApp } from './app.setup.js';
+import { SWAGGER_JSON_PATH } from './swagger.js';
 
 describe('HTTP Health & OpenAPI bootstrap (integration)', () => {
-  let db: EphemeralDatabase;
+  let db: EphemeralTestDatabase;
   let app: INestApplication;
   let previousDatabaseUrl: string | undefined;
 
   beforeAll(async () => {
     previousDatabaseUrl = process.env['DATABASE_URL'];
-    db = await createEphemeralDatabase();
+    db = await createEphemeralTestDatabase();
     process.env['DATABASE_URL'] = db.databaseUrl;
 
     const moduleRef = await Test.createTestingModule({

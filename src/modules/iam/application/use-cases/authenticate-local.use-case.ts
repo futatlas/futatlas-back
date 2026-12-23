@@ -5,9 +5,11 @@ import {
 import { PasswordHasher } from '@modules/iam/domain/services/password-hasher.js';
 import { UsersRepository } from '@modules/iam/domain/repositories/users.repository.js';
 import { left, right, type Either } from '@shared/kernel/either.js';
-import type { AuthSessionResult } from './auth-session.result.js';
 import { Email } from '@modules/iam/domain/value-objects/email.vo.js';
-import { AuthSessionService } from '@modules/iam/domain/services/auth-session.service.js';
+import {
+  AuthSessionService,
+  type AuthSessionResult,
+} from '@modules/iam/domain/services/auth-session.service.js';
 import type { User } from '@modules/iam/domain/entities/user.entity.js';
 
 export interface AuthenticateLocalUseCaseInput {
