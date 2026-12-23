@@ -41,4 +41,10 @@ describe('Email ValueObject', () => {
 
     expect(result.isLeft()).toBe(true);
   });
+
+  it('reconstitutes an already validated email from persistence', () => {
+    const reconstitutedEmail = Email.reconstitute('persisted@futatlas.dev');
+
+    expect(reconstitutedEmail.value).toBe('persisted@futatlas.dev');
+  });
 });

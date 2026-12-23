@@ -1,4 +1,4 @@
-import { TokenService } from '@modules/iam/domain/services/token.service.port.js';
+import { TokenService } from '@modules/iam/domain/services/token.service.js';
 import { RefreshTokensRepository } from '@modules/iam/domain/repositories/refresh-tokens.repository.js';
 import { right, type Either } from '@shared/kernel/either.js';
 

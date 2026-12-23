@@ -2,8 +2,6 @@ import type { SortOrder, UserRole } from '@futatlas/libs/contracts';
 import type { User } from '../entities/user.entity.js';
 import type { UniqueEntityID } from '@shared/kernel/unique-entity-id.js';
 
-export const USERS_REPOSITORY = Symbol('USERS_REPOSITORY');
-
 export interface ListUsersFilter {
   readonly page: number;
   readonly pageSize: number;

@@ -1,4 +1,4 @@
-import type { PasswordHasher } from '@modules/iam/domain/services/password-hasher.port.js';
+import type { PasswordHasher } from '@modules/iam/domain/services/password-hasher.js';
 
 export class FakePasswordHasher implements PasswordHasher {
   async hash(plainPassword: string): Promise<string> {

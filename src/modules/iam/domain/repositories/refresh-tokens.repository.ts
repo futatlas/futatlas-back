@@ -1,8 +1,6 @@
 import type { UniqueEntityID } from '@shared/kernel/index.js';
 import type { RefreshToken } from '../entities/refresh-token.entity.js';
 
-export const REFRESH_TOKENS_REPOSITORY = Symbol('REFRESH_TOKENS_REPOSITORY');
-
 export interface RotateToken {
   currentToken: RefreshToken;
   nextToken: RefreshToken;

@@ -3,7 +3,7 @@ import type {
   GeneratedRefreshToken,
   SignedAccessToken,
   TokenService,
-} from '@modules/iam/domain/services/token.service.port.js';
+} from '@modules/iam/domain/services/token.service.js';
 
 const DEFAULT_ACCESS_TTL_SECONDS = 15 * 60; // 15 minutes in seconds
 const DEFAULT_REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days in milliseconds

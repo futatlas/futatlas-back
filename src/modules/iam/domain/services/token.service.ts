@@ -1,7 +1,5 @@
 import type { UserRole } from '@futatlas/libs/contracts';
 
-export const TOKEN_SERVICE = Symbol('TOKEN_SERVICE');
-
 export interface AccessTokenPayload {
   readonly sub: string;
   readonly email: string;

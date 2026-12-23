@@ -31,6 +31,7 @@ export default defineConfig({
         'src/generated/**',
         'src/shared/database/**',
         'src/modules/*/infra/persistence/**',
+        'src/modules/*/*.tokens.ts',
       ],
       thresholds: {
         lines: 85,

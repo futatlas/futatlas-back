@@ -2,11 +2,7 @@ import type { UniqueEntityID } from '@shared/kernel/unique-entity-id.js';
 import { RefreshToken } from '../entities/refresh-token.entity.js';
 import type { User } from '../entities/user.entity.js';
 import type { RefreshTokensRepository } from '../repositories/refresh-tokens.repository.js';
-import type {
-  GeneratedRefreshToken,
-  SignedAccessToken,
-  TokenService,
-} from './token.service.port.js';
+import type { GeneratedRefreshToken, SignedAccessToken, TokenService } from './token.service.js';
 
 export interface AuthSessionResult {
   readonly accessToken: string;

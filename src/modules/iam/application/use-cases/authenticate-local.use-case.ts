@@ -2,7 +2,7 @@ import {
   AccountInactiveError,
   InvalidCredentialsError,
 } from '@modules/iam/domain/errors/iam.errors.js';
-import { PasswordHasher } from '@modules/iam/domain/services/password-hasher.port.js';
+import { PasswordHasher } from '@modules/iam/domain/services/password-hasher.js';
 import { UsersRepository } from '@modules/iam/domain/repositories/users.repository.js';
 import { left, right, type Either } from '@shared/kernel/either.js';
 import type { AuthSessionResult } from './auth-session.result.js';
