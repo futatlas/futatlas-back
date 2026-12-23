@@ -25,6 +25,7 @@ jobs:
       LOG_LEVEL: error
       CORS_ORIGIN: http://localhost:5173
       DATABASE_URL: postgresql://futatlas:futatlas@127.0.0.1:5432/futatlas_test?schema=public
+      JWT_SECRET: ci-test-jwt-secret-key-with-more-than-32-characters
 
     services:
       postgres:

@@ -17,6 +17,13 @@ export default defineConfig({
     include: ['src/**/*.int-spec.ts', 'test/**/*.int-spec.ts'],
     testTimeout: 30_000,
     hookTimeout: 30_000,
+    env: {
+      NODE_ENV: 'test',
+      CORS_ORIGIN: 'http://localhost:5173',
+      JWT_SECRET: 'test-jwt-secret-key-with-more-than-32-characters',
+      JWT_ACCESS_TTL_SECONDS: '900',
+      JWT_REFRESH_TTL_DAYS: '7',
+    },
   },
   plugins: [
     swc.vite({
