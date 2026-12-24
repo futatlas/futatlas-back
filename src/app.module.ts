@@ -4,6 +4,7 @@ import { envSchema } from '@shared/config/env.schema.js';
 import { DatabaseModule } from '@shared/database/database.module.js';
 import { HttpModule } from '@shared/http/http.module.js';
 import { HealthController } from './health.controller.js';
+import { IamModule } from '@modules/iam/iam.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { HealthController } from './health.controller.js';
     }),
     DatabaseModule,
     HttpModule,
+    IamModule,
   ],
   controllers: [HealthController],
 })
